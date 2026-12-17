@@ -46,7 +46,7 @@ h2{letter-spacing:-.5px}
 .panel{border-radius:27px;padding:20px}
 .panel:active,.cardrow:active,.fileitem:active{transform:scale(.985)}
 .primary{background:linear-gradient(115deg,var(--purple),#9a62ef);border-radius:17px;box-shadow:0 8px 18px #7138e833;transition:transform .2s,filter .2s}
-.primary:active{transform:scale(.97);filter:brightness(.95)}
+.primary:active{transform:scale(.97);filter:brightness(.95)}.primary:disabled{opacity:.55;cursor:wait;transform:none}
 .orange{background:linear-gradient(115deg,#ef5f18,#ff9a52)}
 .secondary,.iconbtn{border-radius:17px;transition:transform .2s}
 .secondary:active,.iconbtn:active{transform:scale(.95)}
@@ -72,8 +72,8 @@ h2{letter-spacing:-.5px}
 </style></head><body>
 <header><div><div class="brand">SAHIL’S WALLET</div><div class="sub">YOUR PERSONAL DIGITAL VAULT</div></div><span class="badge" id="net">ONLINE</span></header>
 <main>
-<section id="setup" class="panel"><div class="sub">WELCOME TO YOUR PRIVATE SPACE</div><h1>Everything important.<br>In one place.</h1><p class="muted">Create a password-protected local vault. Your files are encrypted in this browser on this device.</p><label>Create vault password (12+ characters)</label><input id="newpass" type="password" autocomplete="new-password"><label>Confirm password</label><input id="confirm" type="password" autocomplete="new-password"><button class="primary" id="create" style="width:100%">CREATE MY WALLET</button><div class="notice">Prototype only: not security-audited, no Face ID, no cloud backup. Do not store real identity, financial or employment documents until independently security-reviewed.</div></section>
-<section id="unlock" class="panel hidden"><h1>Welcome back.</h1><label>Vault password</label><input id="pass" type="password" autocomplete="current-password"><button class="primary" id="unlockBtn" style="width:100%">UNLOCK WALLET</button><p class="muted" id="unlockError"></p></section>
+<section id="setup" class="panel"><div class="sub">WELCOME TO YOUR PRIVATE SPACE</div><h1>Everything important.<br>In one place.</h1><p class="muted">Create a password-protected local vault. Your files are encrypted in this browser on this device.</p><label>Create vault password (12+ characters)</label><input id="newpass" type="password" autocomplete="new-password"><label>Confirm password</label><input id="confirm" type="password" autocomplete="new-password"><button class="primary" id="create" type="button" style="width:100%">CREATE MY WALLET</button><p class="muted" id="setupStatus" role="status" aria-live="polite"></p><div class="notice">Prototype only: not security-audited, no Face ID, no cloud backup. Do not store real identity, financial or employment documents until independently security-reviewed.</div></section>
+<section id="unlock" class="panel hidden"><h1>Welcome back.</h1><label>Vault password</label><input id="pass" type="password" autocomplete="current-password"><button class="primary" id="unlockBtn" type="button" style="width:100%">UNLOCK WALLET</button><p class="muted" id="unlockError"></p></section>
 <section id="home" class="hidden">
 <div class="row"><div><div class="sub">YOUR COLLECTION</div><h1 id="pageTitle">Cards</h1></div><button class="iconbtn" id="plus" aria-label="Add">＋</button></div>
 <input id="search" class="search" placeholder="⌕  Search cards and documents…">
@@ -156,7 +156,7 @@ async function ensureOCR(){
  if(!window.Tesseract) throw Error('OCR engine did not load. Refresh while online.');
  if(!ocrWorker){
   $('ocrStatus').textContent='Preparing OCR engine and English language data…';
-  ocrWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status)$('ocrStatus').textContent='OCR setup: '+m.status+(m.progress?' '+Math.round(m.progress*100)+'%':'')}});
+  ocrWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status)$('ocrStatus').textContent='OCR setup: '+m.status+(m.progress?' '+Math.round(m.progress*100)+'%':'')},errorHandler:e=>{$('ocrStatus').textContent='OCR engine error: '+(e?.message||e)}});
  }
  return ocrWorker;
 }
@@ -196,53 +196,36 @@ $('saveItem').onclick=async()=>{try{let f=$('file').files[0],name=$('name').valu
 async function exportFile(id){let x=records.find(r=>r.id===id);if(!x)return;if(!x.data){alert('No original file was attached to this card.');return}let blob=new Blob([un64(x.data)],{type:x.mime||'application/octet-stream'});downloadBlob(blob,x.filename||x.name)}
 
 async function exportCardImage(id,format){let x=records.find(r=>r.id===id);if(!x?.front){alert('No card image is available to export.');return}let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);c.toBlob(blob=>downloadBlob(blob,(x.name||'wallet-card')+'.'+(format==='jpeg'?'jpg':'png')),format==='jpeg'?'image/jpeg':'image/png',0.92)};img.onerror=()=>alert('Could not prepare image export.');img.src=x.front}
-function exportCardPDF(id){let x=records.find(r=>r.id===id);if(!x)return;let w=window.open('','_blank');if(!w){alert('Allow pop-ups to create a printable PDF.');return}let pic=x.front?`<img src="${x.front}" style="max-width:100%;max-height:65vh">`:'';w.document.write(`<!doctype html><html><head><title>${esc(x.name)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;padding:24px;color:#222}img{display:block;margin:20px auto}@media print{button{display:none}}
-/* V6 motion-led iPhone redesign */
-:root{--purple:#6d35d9;--orange:#f16a2b;--bg:#f7f5fb;--panel:#fff;--ink:#17131f;--muted:#898493;--line:#ece8f2;--shadow:0 14px 38px #35205b12}
-body{background:radial-gradient(ellipse at 90% -10%,#f0e4ff 0,transparent 34%),radial-gradient(ellipse at -15% 28%,#ffeadf 0,transparent 27%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
-header{padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;background:#f7f5fbcc;border-bottom:1px solid #ffffffaa}
-.brand{font-size:13px;letter-spacing:2.8px}.sub{letter-spacing:1.7px}
-main{padding-top:22px}
-h1{font-size:39px;line-height:1.03;letter-spacing:-1.8px;margin:18px 0}
-h2{letter-spacing:-.5px}
-.panel,.cardrow,.fileitem{box-shadow:0 10px 34px #39245b0c,0 1px 0 #fff inset;border:1px solid #ffffffd9;transition:transform .25s,box-shadow .25s}
-.panel{border-radius:27px;padding:20px}
-.panel:active,.cardrow:active,.fileitem:active{transform:scale(.985)}
-.primary{background:linear-gradient(115deg,var(--purple),#9a62ef);border-radius:17px;box-shadow:0 8px 18px #7138e833;transition:transform .2s,filter .2s}
-.primary:active{transform:scale(.97);filter:brightness(.95)}
-.orange{background:linear-gradient(115deg,#ef5f18,#ff9a52)}
-.secondary,.iconbtn{border-radius:17px;transition:transform .2s}
-.secondary:active,.iconbtn:active{transform:scale(.95)}
-.search{background:#eeebf3;border:1px solid #fff;padding:17px 19px}
-.tabs{bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:30px;background:#ffffffdf;backdrop-filter:blur(22px);box-shadow:0 12px 36px #2b1c481a}
-.tab{padding:12px 4px;border-radius:24px;transition:background .25s,color .25s,transform .25s}
-.tab.active{background:linear-gradient(135deg,#eee6ff,#f9efff);transform:translateY(-2px)}
-.chip{padding:10px 15px;transition:all .2s}.chip.active{background:linear-gradient(120deg,#eee5ff,#fff0e8);border-color:#e1d4f6}
-.card3d{height:205px;perspective:1200px;animation:rise .55s both}
-.face{border-radius:25px;padding:22px;box-shadow:0 20px 36px #2d1b4a2b}
-.front{background:linear-gradient(130deg,#5c2abf 0%,#8c54e9 56%,#f16a2b 150%)}
-.back{background:linear-gradient(130deg,#191522,#443653)}
-.cardtitle{font-size:25px;letter-spacing:-.6px}
-.card3d:active .inner{filter:brightness(1.04)}
-.fileicon{background:linear-gradient(145deg,#f0e8ff,#fff0e7);color:var(--purple)}
-.notice{border-radius:17px}
-@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
-@keyframes softpulse{0%,100%{box-shadow:0 0 0 0 #7138e822}50%{box-shadow:0 0 0 9px #7138e800}}
-@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-#home:not(.hidden){animation:rise .4s ease-out}
-#modal>div{animation:rise .25s ease-out}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head><body><h1>${esc(x.name)}</h1><p>${esc(x.category)}</p>${pic}<p>${esc(x.reference||'')}</p><button onclick="window.print()">Print / Save as PDF</button></body></html>`);w.document.close()}
-\nfunction downloadBlob(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+function exportCardPDF(id){let x=records.find(r=>r.id===id);if(!x)return;let w=window.open('','_blank');if(!w){alert('Allow pop-ups to create a printable PDF.');return}let pic=x.front?`<img src="${x.front}" style="max-width:100%;max-height:65vh">`:'';w.document.write(`<!doctype html><html><head><title>${esc(x.name)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;padding:24px;color:#222}img{display:block;margin:20px auto;max-width:100%;max-height:65vh}@media print{button{display:none}}</style></head><body><h1>${esc(x.name)}</h1><p>${esc(x.category)}</p>${pic}<p>${esc(x.reference||'')}</p><button onclick="window.print()">Print / Save as PDF</button></body></html>`);w.document.close()}
+
+function downloadBlob(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 async function openFile(id){let x=records.find(r=>r.id===id);if(!x?.data)return;let blob=new Blob([un64(x.data)],{type:x.mime||'application/octet-stream'});let u=URL.createObjectURL(blob);let w=window.open(u,'_blank');if(!w){downloadBlob(blob,x.filename||x.name)}}
 document.addEventListener('click',async e=>{let b=e.target.closest('[data-delete]');if(b&&confirm('Delete this item?')){records=records.filter(x=>x.id!==b.dataset.delete);await saveAll();render()}});
 $('search').oninput=render;
-$('create').onclick=async()=>{try{let p=$('newpass').value;if(p.length<12)throw Error('Use at least 12 characters.');if(p!==$('confirm').value)throw Error('Passwords do not match.');let salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);await put('salt',b64(salt));records=[];await saveAll();enter()}catch(e){alert(e.message)}};
+$('create').addEventListener('click',async()=>{
+ const btn=$('create'),status=$('setupStatus');btn.disabled=true;status.textContent='Preparing your encrypted wallet…';
+ try{
+  if(!window.isSecureContext||!crypto?.subtle)throw Error('Open the wallet using its HTTPS GitHub Pages address.');if(!window.indexedDB)throw Error('This browser does not support local encrypted storage. Update iOS and Safari.');
+  const p=$('newpass').value;
+  if(p.length<12)throw Error('Use at least 12 characters.');
+  if(p!==$('confirm').value)throw Error('Passwords do not match.');
+  const salt=crypto.getRandomValues(new Uint8Array(16));
+  const newKey=await derive(p,salt);
+  key=newKey;
+  await put('salt',b64(salt));
+  records=[];
+  await saveAll();
+  status.textContent='Wallet created successfully.';
+  enter();
+ }catch(e){key=null;status.textContent='Could not create wallet: '+(e?.message||'Unknown error');}
+ finally{btn.disabled=false}
+});
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockBtn').click()});$('confirm').addEventListener('keydown',e=>{if(e.key==='Enter')$('create').click()});$('newpass').addEventListener('keydown',e=>{if(e.key==='Enter')$('confirm').focus()});
 $('unlockBtn').onclick=async()=>{try{key=await derive($('pass').value,un64(await get('salt')));await loadAll();enter()}catch(e){key=null;$('unlockError').textContent='Incorrect password or vault data unavailable.'}};
-function enter(){$('setup').classList.add('hidden');$('unlock').classList.add('hidden');$('home').classList.remove('hidden');$('tabs').classList.remove('hidden');makeChips('cardFilters',['Payment options','Identity documents','Metro & travel cards','Insurance cards','Membership cards'],'All');makeChips('docFilters',allcats,'All');setPage('cards');}
+function enter(){if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});$('setup').classList.add('hidden');$('unlock').classList.add('hidden');$('home').classList.remove('hidden');$('tabs').classList.remove('hidden');makeChips('cardFilters',['Payment options','Identity documents','Metro & travel cards','Insurance cards','Membership cards'],'All');makeChips('docFilters',allcats,'All');setPage('cards');}
 $('lock').onclick=()=>{key=null;records=[];$('home').classList.add('hidden');$('tabs').classList.add('hidden');$('unlock').classList.remove('hidden');$('pass').value=''};
 document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{let a=b.dataset.accent;document.documentElement.style.setProperty('--purple',a==='orange'?'#ef5f18':'#7138e8');document.documentElement.style.setProperty('--orange',a==='purple'?'#ef5f18':'#ef5f18')});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 window.addEventListener('online',()=>{$('net').textContent='ONLINE'});window.addEventListener('offline',()=>{$('net').textContent='OFFLINE'});
-(async()=>{if(!crypto.subtle){$('setup').innerHTML='<h2>Secure HTTPS connection required.</h2>';return}let s=await get('salt');if(s){$('setup').classList.add('hidden');$('unlock').classList.remove('hidden')}})();
+(async()=>{try{if(!window.isSecureContext||!crypto?.subtle){$('setupStatus').textContent='Secure HTTPS is required for encryption.';return}let savedSalt=await get('salt');if(savedSalt){$('setup').classList.add('hidden');$('unlock').classList.remove('hidden')}}catch(e){$('setupStatus').textContent='Local storage could not start: '+(e?.message||'Please reload the page.')}})();
 </script></body></html>
