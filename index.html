@@ -80,7 +80,16 @@ function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.on
 async function get(k){let d=await openDB();return new Promise((res,rej)=>{let t=d.transaction(STORE),r=t.objectStore(STORE).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function put(k,v){let d=await openDB();return new Promise((res,rej)=>{let t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
 async function derive(password,salt){let enc=new TextEncoder(),material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function b64(buffer){
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function encrypt(obj){let iv=crypto.getRandomValues(new Uint8Array(12)),data=new TextEncoder().encode(JSON.stringify(obj)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);return {iv:b64(iv),ct:b64(ct)}}
 async function decrypt(v){let p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},key,unb64(v.ct));return JSON.parse(new TextDecoder().decode(p))}
 async function fileData(f){if(!f)return null;if(f.size>8*1024*1024)throw Error('Please choose an image smaller than 8 MB.');return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
