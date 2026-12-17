@@ -1,89 +1,248 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sahil's Wallet">
-<link rel="manifest" href="manifest.json"><title>Sahil’s Wallet</title>
+<meta name="theme-color" content="#f5f4fa"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Sahil's Wallet">
+<link rel="manifest" href="manifest.json"><title>Sahil’s Wallet — Atelier</title>
 <style>
-:root{--accent:#ef5f18;--accentText:#fff;--bg:#090909;--panel:#171717;--panel2:#222;--line:#414141;--fg:#f5f5f5;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252525 0,var(--bg) 52%);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;min-height:100vh}
-header{padding:calc(env(safe-area-inset-top) + 18px) 20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
-.brand{font-size:12px;letter-spacing:3px;font-weight:750}.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:6px}
-main{max-width:680px;margin:auto;padding:22px 16px calc(40px + env(safe-area-inset-bottom))}
-h1{font-size:32px;letter-spacing:-1.2px;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.panel{background:linear-gradient(145deg,#1d1d1d,#101010);border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0;box-shadow:0 14px 40px #0007}
-input,select,textarea{width:100%;background:#090909;border:1px solid #414141;color:#fff;border-radius:12px;padding:13px;font:inherit;margin:7px 0 13px}
-label{font-size:12px;color:#ccc;letter-spacing:.4px}
-button{border:1px solid var(--accent);background:var(--accent);color:var(--accentText);border-radius:13px;padding:13px 15px;font-weight:750;font-size:13px;cursor:pointer}
-button.secondary{background:#171717;color:#eee;border-color:#555}button.danger{background:#291515;color:#ffc1c1;border-color:#744}
-button:disabled{opacity:.35}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
-.pill{border:1px solid #555;border-radius:99px;padding:6px 10px;font-size:11px;color:#ddd}
-.theme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.theme{height:62px;border-radius:13px;border:2px solid #777;display:flex;align-items:end;justify-content:center;padding:6px;font-size:10px;font-weight:700;color:white;text-shadow:0 1px 3px #000}
-.theme[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
-.card{background:linear-gradient(135deg,var(--accent),#111 85%);border:1px solid #888;border-radius:19px;padding:17px;min-height:154px;margin:12px 0;box-shadow:0 12px 28px #0009;position:relative;overflow:hidden;perspective:900px}
-.card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff35;border-radius:50%;right:-65px;top:-65px;pointer-events:none}
-.cardtop{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1.5px;color:#fff}
-.cardname{font-size:20px;font-weight:750;margin-top:22px;color:white}.cardmeta{font-size:11px;color:#eee;letter-spacing:1px;margin-top:7px}
-.cardactions{display:flex;gap:8px;margin-top:17px}.cardactions button{flex:1;background:#111c;color:white;border-color:#ffffff70;padding:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}
-.notice{padding:12px;border:1px solid #555;border-radius:12px;background:#111;font-size:12px;line-height:1.5;margin:12px 0}
-img.preview{max-width:100%;max-height:220px;border-radius:10px;display:block;margin:10px 0}
-footer{text-align:center;color:#777;font-size:10px;letter-spacing:1px;padding:20px}
-@media(max-width:390px){.theme-grid{grid-template-columns:repeat(2,1fr)}}
-</style></head>
-<body>
-<header><div><div class="brand">SAHIL’S WALLET</div><div class="sub">PRIVATE · PERSONAL · SECURE</div></div><span class="pill" id="net">CHECKING…</span></header>
+:root{--purple:#7138e8;--orange:#ef5f18;--bg:#f5f4fa;--panel:#fff;--ink:#17151d;--muted:#85818d;--line:#e9e6ee;--shadow:0 8px 28px #21133a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;min-height:100vh}
+header{padding:calc(env(safe-area-inset-top) + 13px) 20px 12px;display:flex;align-items:center;justify-content:space-between;background:#f5f4faee;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.brand{font-weight:850;letter-spacing:2px;font-size:12px}.sub{font-size:10px;color:var(--muted);letter-spacing:1.4px;margin-top:4px}
+main{max-width:760px;margin:auto;padding:15px 17px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:34px;letter-spacing:-1.1px;margin:15px 0 17px}h2{font-size:21px;margin:5px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.iconbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;color:#211b2b;box-shadow:var(--shadow)}
+.search{background:#e9e7ee;border:0;border-radius:30px;padding:15px 18px;width:100%;font-size:16px;margin-bottom:15px;color:#222}
+.panel{background:var(--panel);border-radius:22px;padding:17px;margin:13px 0;box-shadow:var(--shadow);border:1px solid #ffffff}
+.row{display:flex;gap:10px;align-items:center}.row>*{min-width:0;flex:1}
+button,select,input,textarea{font:inherit}button{cursor:pointer}
+.primary{background:var(--purple);color:white;border:0;border-radius:15px;padding:14px 17px;font-weight:750}.orange{background:var(--orange)}.secondary{background:#fff;color:#211b2b;border:1px solid var(--line);border-radius:14px;padding:12px 15px;font-weight:650}
+label{display:block;font-size:12px;font-weight:650;color:#615d68;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#faf9fc;border-radius:13px;padding:13px;color:#1b1820;margin:3px 0 8px;outline-color:var(--purple)}
+.tabs{display:flex;background:#fff;border:1px solid var(--line);border-radius:28px;padding:5px;gap:4px;box-shadow:var(--shadow);position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92%,560px);z-index:8}
+.tab{flex:1;border:0;background:transparent;border-radius:23px;padding:10px 4px;color:#28232e;font-size:12px;font-weight:650}.tab.active{background:#eee8fc;color:var(--purple)}.tab span{display:block;font-size:20px;margin-bottom:2px}
+.hidden{display:none!important}.chiprow{display:flex;gap:8px;overflow:auto;padding:4px 1px 10px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 13px;font-size:12px}.chip.active{background:#eee8fc;color:var(--purple);border-color:#d8c8fa}
+.card3d{height:190px;perspective:1000px;margin:12px 0 7px;touch-action:pan-y}.inner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}.card3d.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;padding:19px;color:white;overflow:hidden;box-shadow:0 13px 25px #26194a25;border:1px solid #ffffff80}
+.front{background:linear-gradient(130deg,var(--purple),#a46af7 65%,#261a66)}.back{transform:rotateY(180deg);background:linear-gradient(130deg,#211b2b,#51485f)}
+.face:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff45;border-radius:50%;right:-65px;top:-55px}
+.cardtop{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.5px;font-weight:700}.cardtitle{font-size:22px;font-weight:800;margin-top:30px}.cardref{font-size:12px;letter-spacing:1.5px;margin-top:7px;opacity:.88}.cardfoot{position:absolute;bottom:17px;left:19px;right:19px;display:flex;justify-content:space-between;font-size:10px;opacity:.9}
+.cardrow{background:white;border-radius:20px;padding:13px;margin:12px 0;box-shadow:var(--shadow);display:flex;gap:13px;align-items:center}
+.thumb{width:76px;height:55px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--purple));display:flex;align-items:center;justify-content:center;color:white;font-size:22px;overflow:hidden;flex-shrink:0}.thumb img{width:100%;height:100%;object-fit:cover}
+.cardrow strong{display:block;font-size:15px}.cardrow small{color:var(--muted);font-size:11px}
+.fileitem{display:flex;align-items:center;gap:12px;background:#fff;padding:13px;border-radius:16px;margin:9px 0;box-shadow:var(--shadow)}.fileicon{width:42px;height:45px;border-radius:11px;background:#f0eafd;color:var(--purple);display:grid;place-items:center;font-weight:800}
+.notice{background:#fff7ef;border:1px solid #ffddc8;color:#75401f;padding:13px;border-radius:14px;font-size:12px;line-height:1.5;margin:13px 0}
+.preview{max-width:100%;max-height:260px;border-radius:13px;display:block;margin:10px auto}.badge{font-size:10px;color:var(--purple);background:#f0eafd;padding:5px 8px;border-radius:30px}
+footer{text-align:center;color:#aaa;font-size:10px;padding:18px}
+
+/* V6 motion-led iPhone redesign */
+:root{--purple:#6d35d9;--orange:#f16a2b;--bg:#f7f5fb;--panel:#fff;--ink:#17131f;--muted:#898493;--line:#ece8f2;--shadow:0 14px 38px #35205b12}
+body{background:radial-gradient(ellipse at 90% -10%,#f0e4ff 0,transparent 34%),radial-gradient(ellipse at -15% 28%,#ffeadf 0,transparent 27%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+header{padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;background:#f7f5fbcc;border-bottom:1px solid #ffffffaa}
+.brand{font-size:13px;letter-spacing:2.8px}.sub{letter-spacing:1.7px}
+main{padding-top:22px}
+h1{font-size:39px;line-height:1.03;letter-spacing:-1.8px;margin:18px 0}
+h2{letter-spacing:-.5px}
+.panel,.cardrow,.fileitem{box-shadow:0 10px 34px #39245b0c,0 1px 0 #fff inset;border:1px solid #ffffffd9;transition:transform .25s,box-shadow .25s}
+.panel{border-radius:27px;padding:20px}
+.panel:active,.cardrow:active,.fileitem:active{transform:scale(.985)}
+.primary{background:linear-gradient(115deg,var(--purple),#9a62ef);border-radius:17px;box-shadow:0 8px 18px #7138e833;transition:transform .2s,filter .2s}
+.primary:active{transform:scale(.97);filter:brightness(.95)}
+.orange{background:linear-gradient(115deg,#ef5f18,#ff9a52)}
+.secondary,.iconbtn{border-radius:17px;transition:transform .2s}
+.secondary:active,.iconbtn:active{transform:scale(.95)}
+.search{background:#eeebf3;border:1px solid #fff;padding:17px 19px}
+.tabs{bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:30px;background:#ffffffdf;backdrop-filter:blur(22px);box-shadow:0 12px 36px #2b1c481a}
+.tab{padding:12px 4px;border-radius:24px;transition:background .25s,color .25s,transform .25s}
+.tab.active{background:linear-gradient(135deg,#eee6ff,#f9efff);transform:translateY(-2px)}
+.chip{padding:10px 15px;transition:all .2s}.chip.active{background:linear-gradient(120deg,#eee5ff,#fff0e8);border-color:#e1d4f6}
+.card3d{height:205px;perspective:1200px;animation:rise .55s both}
+.face{border-radius:25px;padding:22px;box-shadow:0 20px 36px #2d1b4a2b}
+.front{background:linear-gradient(130deg,#5c2abf 0%,#8c54e9 56%,#f16a2b 150%)}
+.back{background:linear-gradient(130deg,#191522,#443653)}
+.cardtitle{font-size:25px;letter-spacing:-.6px}
+.card3d:active .inner{filter:brightness(1.04)}
+.fileicon{background:linear-gradient(145deg,#f0e8ff,#fff0e7);color:var(--purple)}
+.notice{border-radius:17px}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softpulse{0%,100%{box-shadow:0 0 0 0 #7138e822}50%{box-shadow:0 0 0 9px #7138e800}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+#home:not(.hidden){animation:rise .4s ease-out}
+#modal>div{animation:rise .25s ease-out}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div><div class="brand">SAHIL’S WALLET</div><div class="sub">YOUR PERSONAL DIGITAL VAULT</div></div><span class="badge" id="net">ONLINE</span></header>
 <main>
-<section id="setup" class="panel"><div class="sub">WELCOME TO YOUR PRIVATE WALLET</div><h1>Your world.<br>In your pocket.</h1><p class="muted">Create a local encrypted vault. Your saved card data stays in this browser on this device; it is not uploaded by this app.</p><label>Create a strong wallet password</label><input id="newpass" type="password" autocomplete="new-password" placeholder="At least 12 characters"><label>Confirm password</label><input id="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password"><button id="create" style="width:100%">CREATE PRIVATE WALLET</button><div class="notice">This prototype uses a wallet password, not Face ID. Keep the password safe. Clearing Safari website data can erase your wallet.</div></section>
-<section id="unlock" class="panel hidden"><div class="sub">WELCOME BACK</div><h1>Unlock your wallet.</h1><label>Wallet password</label><input id="pass" type="password" autocomplete="current-password"><button id="unlockBtn" style="width:100%">UNLOCK</button><p class="muted" id="unlockError"></p></section>
-<section id="app" class="hidden">
-<div class="row"><div><div class="sub">YOUR PRIVATE COLLECTION</div><h1>My Cards</h1></div><span class="pill" id="mode">VIEW ONLY</span></div>
-<p class="muted" id="modeText"></p>
-<div class="row"><button id="addBtn">＋ ADD A CARD</button><button class="secondary" id="lockBtn">LOCK WALLET</button></div>
-<div class="panel"><div class="row"><div><b>Choose your colour</b><div class="muted">Premium wallet themes</div></div></div><div class="theme-grid">
-<button class="theme" data-theme="white" style="background:#fff;color:#261a66" aria-pressed="false">WHITE</button>
-<button class="theme" data-theme="orange" style="background:#ef5f18" aria-pressed="true">ORANGE</button>
-<button class="theme" data-theme="scarlet" style="background:#261a66" aria-pressed="false">SCARLET</button>
-<button class="theme" data-theme="black" style="background:#090909" aria-pressed="false">OBSIDIAN</button>
+<section id="setup" class="panel"><div class="sub">WELCOME TO YOUR PRIVATE SPACE</div><h1>Everything important.<br>In one place.</h1><p class="muted">Create a password-protected local vault. Your files are encrypted in this browser on this device.</p><label>Create vault password (12+ characters)</label><input id="newpass" type="password" autocomplete="new-password"><label>Confirm password</label><input id="confirm" type="password" autocomplete="new-password"><button class="primary" id="create" style="width:100%">CREATE MY WALLET</button><div class="notice">Prototype only: not security-audited, no Face ID, no cloud backup. Do not store real identity, financial or employment documents until independently security-reviewed.</div></section>
+<section id="unlock" class="panel hidden"><h1>Welcome back.</h1><label>Vault password</label><input id="pass" type="password" autocomplete="current-password"><button class="primary" id="unlockBtn" style="width:100%">UNLOCK WALLET</button><p class="muted" id="unlockError"></p></section>
+<section id="home" class="hidden">
+<div class="row"><div><div class="sub">YOUR COLLECTION</div><h1 id="pageTitle">Cards</h1></div><button class="iconbtn" id="plus" aria-label="Add">＋</button></div>
+<input id="search" class="search" placeholder="⌕  Search cards and documents…">
+<div id="cardsPage">
+<div class="chiprow" id="cardFilters"></div><div id="cardList"></div>
+</div>
+<div id="docsPage" class="hidden">
+<div class="chiprow" id="docFilters"></div><div id="docList"></div>
+</div>
+<div id="categoriesPage" class="hidden"><h2>Collections</h2><div id="categoryList"></div></div>
+<div id="settingsPage" class="hidden">
+<h2>Personalise your wallet</h2><div class="panel"><b>Accent colour</b><div class="row" style="margin-top:12px"><button class="primary" data-accent="purple">Purple</button><button class="primary orange" data-accent="orange">Orange</button><button class="secondary" data-accent="mix">Purple + Orange</button></div></div>
+<div class="panel"><b>Data & privacy</b><p class="muted">Vault data is stored in this browser's IndexedDB and encrypted with your password. No sync or server backup. Clearing website data may permanently erase it.</p><button class="secondary" id="lock">Lock wallet</button></div>
+</div>
+</section>
+</main>
+<nav class="tabs hidden" id="tabs">
+<button class="tab active" data-page="cards"><span>▣</span>Cards</button>
+<button class="tab" data-page="docs"><span>▤</span>Documents</button>
+<button class="tab" data-page="categories"><span>▦</span>Categories</button>
+<button class="tab" data-page="settings"><span>●</span>Info</button>
+</nav>
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#17121d80;z-index:20;overflow:auto;padding:20px 14px"><div class="panel" style="max-width:620px;margin:25px auto">
+<div class="row"><h2 id="modalTitle">Add item</h2><button class="secondary" id="closeModal">Close</button></div>
+<label>What are you adding?</label><select id="kind"><option value="card">Card</option><option value="document">Document / certificate</option><option value="visiting">Visiting card</option></select>
+<label>Category</label><select id="category"></select>
+<label>Name / title</label><input id="name" placeholder="e.g. PAN Card or Class 12 Marksheet">
+<label>Upload photo or document</label><input id="file" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" multiple>
+<p class="muted">Upload a photo or PDF. Offline OCR is available after the first online setup downloads the recognition engine and English language data. Review all detected text before saving.</p>
+<div id="ocrStatus" class="muted"></div><button class="secondary" id="runOCR" type="button" style="width:100%;margin:5px 0 10px">✦ SCAN & EXTRACT TEXT</button><div id="ocrExtract" class="notice hidden"></div><img id="preview" class="preview hidden">
+<label>Reference / short note (optional)</label><input id="reference" placeholder="Optional non-sensitive note">
+<div class="notice">Never store CVV, PIN, OTP, passwords or full payment credentials. This browser prototype does not provide native Face ID or professional document OCR.</div>
+<button class="primary" id="saveItem" style="width:100%">ENCRYPT & SAVE TO WALLET</button><p class="muted" id="saveStatus"></p>
 </div></div>
-<div class="row"><input id="search" placeholder="Search your cards…" aria-label="Search cards"><select id="filter"><option value="all">All categories</option><option>Aadhaar Card</option><option>PAN Card</option><option>Driving Licence</option><option>Voter ID</option><option>Credit / Debit Card</option><option>Insurance</option><option>Membership</option><option>Other</option></select></div>
-<div id="addPanel" class="panel hidden"><h2 style="margin-top:0">Add to wallet</h2>
-<label>Card / document type</label><select id="type"><option>Aadhaar Card</option><option>PAN Card</option><option>Driving Licence</option><option>Voter ID</option><option>Credit / Debit Card</option><option>Insurance</option><option>Membership</option><option>Other</option></select>
-<label>Card name / title</label><input id="title" placeholder="e.g. Driving Licence"><label>Reference / last 4 digits (optional)</label><input id="ref" maxlength="40" placeholder="Do not enter full sensitive numbers"><label>Notes (optional)</label><textarea id="notes" rows="2" placeholder="Non-sensitive reminder"></textarea>
-<label>Front image</label><input id="front" type="file" accept="image/*" capture="environment"><label>Back image</label><input id="back" type="file" accept="image/*">
-<div class="notice">Use test images only until this prototype has been independently security-reviewed. Never save CVV, PIN, OTP, passwords or payment credentials.</div><div class="row"><button id="save">SAVE ENCRYPTED</button><button class="secondary" id="cancel">CANCEL</button></div><p class="muted" id="saveStatus"></p></div>
-<div id="cards"></div>
-<div class="notice">Local-only prototype: no account, sync or cloud backup. App code is hosted publicly; saved vault data is stored locally in this browser. This prototype is not security-audited and does not provide Face ID.</div>
-</section></main><footer>SAHIL’S WALLET · LUXURY COLOUR EDITION</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const DB='sahils-wallet-local-v2',STORE='vault';let key=null,items=[];
+const DB='sahils-wallet-v5-local',STORE='vault';let key=null,records=[],page='cards';
 const $=id=>document.getElementById(id);
-function online(){return navigator.onLine}
-function status(){ $('net').textContent=online()?'ONLINE':'OFFLINE';$('mode').textContent=online()?'ADD + ACCESS':'VIEW ONLY';$('modeText').textContent=online()?'Online: add and view cards. Offline: view saved cards only.':'Offline mode: saved cards remain available; adding is disabled.';$('addBtn').disabled=!online();if(!online())$('addPanel').classList.add('hidden')}
-window.addEventListener('online',status);window.addEventListener('offline',status);
-function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function get(k){let d=await openDB();return new Promise((res,rej)=>{let r=d.transaction(STORE).objectStore(STORE).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function put(k,v){let d=await openDB();return new Promise((res,rej)=>{let t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
-async function derive(password,salt){let material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-function b64(bytes){let out='';for(let i=0;i<bytes.length;i+=1)out+=String.fromCharCode(bytes[i]);return btoa(out)}
-function unb64(s){let raw=atob(s),a=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)a[i]=raw.charCodeAt(i);return a}
-async function encryptText(text){let iv=crypto.getRandomValues(new Uint8Array(12)),data=new TextEncoder().encode(text),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);return {iv:b64(iv),ct:b64(new Uint8Array(ct))}}
-async function decryptText(v){let p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},key,unb64(v.ct));return new TextDecoder().decode(p)}
-async function imageToSmallData(file){if(!file)return null;if(!file.type.startsWith('image/'))throw Error('Choose an image file.');if(file.size>20*1024*1024)throw Error('Choose an image smaller than 20 MB.');let bitmap=await createImageBitmap(file);let scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));let canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));let ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return canvas.toDataURL('image/jpeg',0.78)}
-async function saveVault(){let encrypted=await encryptText(JSON.stringify(items));await put('vault',encrypted)}
-async function loadVault(){let v=await get('vault');items=v?JSON.parse(await decryptText(v)):[];render()}
+const cats={card:['Payment options','Identity documents','Metro & travel cards','Insurance cards','Membership cards'],document:['Educational documents','Job documents','Identity documents','Vehicle documents','Insurance documents','Other documents'],visiting:['Visiting cards','Own visiting Card']};
+const allcats=['Payment options','Documents','Job documents','Educational Educations','Visiting cards','Own visiting Card','Identity documents','Vehicle documents','Insurance documents','Metro & travel cards','Membership cards'];
+function db(){return new Promise((ok,no)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function get(k){let d=await db();return new Promise((ok,no)=>{let r=d.transaction(STORE).objectStore(STORE).get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function put(k,v){let d=await db();return new Promise((ok,no)=>{let t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+function b64(a){let s='';for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}function un64(s){let x=atob(s),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function derive(p,s){let m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:310000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function seal(data){let iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);return {iv:b64(iv),ct:b64(new Uint8Array(ct))}}
+async function unseal(v){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(v.iv)},key,un64(v.ct)))}
+async function saveAll(){let blob=new Blob([JSON.stringify(records)]);await put('records',await seal(await blob.arrayBuffer()))}
+async function loadAll(){let v=await get('records');records=v?JSON.parse(new TextDecoder().decode(await unseal(v))):[];render()}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){let root=$('cards'),q=$('search').value.toLowerCase(),f=$('filter').value;root.innerHTML='';let shown=items.map((x,i)=>({...x,_i:i})).filter(x=>(f==='all'||x.type===f)&&[x.title,x.type,x.ref,x.notes].join(' ').toLowerCase().includes(q));if(!shown.length){root.innerHTML='<div class="panel"><h2>'+(items.length?'No matching cards':'Your wallet is ready')+'</h2><p class="muted">'+(items.length?'Try another search or category.':'Add your first test card when online.')+'</p></div>';return}
-shown.forEach(it=>{let el=document.createElement('div');el.className='card';el.innerHTML=`<div class="cardtop"><span>SAHIL’S WALLET</span><span>${esc(it.type)}</span></div><div class="cardname">${esc(it.title)}</div><div class="cardmeta">${esc(it.ref||'PRIVATE COLLECTION')}</div><div class="cardactions"><button data-view="${it._i}">VIEW FRONT</button><button data-back="${it._i}">VIEW BACK</button>${online()?`<button data-delete="${it._i}">DELETE</button>`:''}</div>`;root.appendChild(el)});
-root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>detail(+b.dataset.view,'front'));root.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>detail(+b.dataset.back,'back'));root.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{let i=+b.dataset.delete;if(confirm('Delete this item from this device?')){items.splice(i,1);await saveVault();render()}})}
-function detail(i,side){let it=items[i],src=side==='front'?it.front:it.back,box=document.createElement('div');box.className='panel';box.innerHTML=`<h2>${esc(it.title)}</h2><p class="muted">${esc(it.type)} · ${side.toUpperCase()}</p>${src?`<img class="preview" src="${src}">`:'<p class="muted">No image saved for this side.</p>'}<p class="muted">${esc(it.notes)}</p><button class="secondary" id="closeDetail" style="width:100%">CLOSE</button>`;$('cards').prepend(box);$('closeDetail').onclick=()=>box.remove()}
-$('create').onclick=async()=>{try{let p=$('newpass').value;if(p.length<12)return alert('Use at least 12 characters.');if(p!==$('confirm').value)return alert('Passwords do not match.');let salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);await put('salt',b64(salt));items=[];await saveVault();$('setup').classList.add('hidden');$('app').classList.remove('hidden');status();render()}catch(e){alert('Could not create wallet: '+e.message)}};
-$('unlockBtn').onclick=async()=>{try{let s=await get('salt');if(!s)throw Error();key=await derive($('pass').value,unb64(s));await loadVault();$('unlock').classList.add('hidden');$('app').classList.remove('hidden');status()}catch(e){key=null;$('unlockError').textContent='Could not unlock. Check your password.'}};
-$('addBtn').onclick=()=>{if(online())$('addPanel').classList.toggle('hidden')};$('cancel').onclick=()=>$('addPanel').classList.add('hidden');$('search').oninput=render;$('filter').onchange=render;
-$('save').onclick=async()=>{let btn=$('save');try{if(!online())throw Error('Adding is available only while online.');btn.disabled=true;$('saveStatus').textContent='Preparing images and encrypting…';let title=$('title').value.trim();if(!title)throw Error('Enter a card title.');let front=await imageToSmallData($('front').files[0]),back=await imageToSmallData($('back').files[0]);let item={type:$('type').value,title,ref:$('ref').value.trim(),notes:$('notes').value.trim(),front,back};items.unshift(item);await saveVault();['title','ref','notes','front','back'].forEach(id=>$(id).value='');$('addPanel').classList.add('hidden');$('saveStatus').textContent='';render()}catch(e){$('saveStatus').textContent='Save failed: '+(e.message||'Unknown error');}finally{btn.disabled=false}};
-$('lockBtn').onclick=()=>{key=null;items=[];$('app').classList.add('hidden');$('unlock').classList.remove('hidden');$('pass').value=''};
-const themes={white:['#ffffff','#261a66','#111111'],orange:['#ef5f18','#ffffff','#090909'],scarlet:['#261a66','#ffffff','#090909'],black:['#090909','#ffffff','#090909']};
-document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{let t=themes[b.dataset.theme];document.documentElement.style.setProperty('--accent',t[0]);document.documentElement.style.setProperty('--accentText',t[1]);document.querySelectorAll('[data-theme]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
-(async()=>{if(!window.isSecureContext||!crypto.subtle){$('setup').innerHTML='<h2>Secure connection required</h2>';return}let s=await get('salt');if(s){$('setup').classList.add('hidden');$('unlock').classList.remove('hidden')}status();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+function setPage(p){page=p;['cards','docs','categories','settings'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==p));$('pageTitle').textContent=p==='cards'?'Cards':p==='docs'?'Documents':p==='categories'?'Categories':'Info';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('plus').classList.toggle('hidden',p==='settings'||p==='categories');render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setPage(b.dataset.page));
+function makeChips(target,values,all){$(target).innerHTML=[all,...values].map((v,i)=>`<button class="chip ${i===0?'active':''}" data-filter="${esc(v)}">${esc(v)}</button>`).join('');$(target).querySelectorAll('button').forEach(b=>b.onclick=()=>{ $(target).querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()})}
+function currentFilter(id){return $(id).querySelector('.active')?.dataset.filter||'All'}
+function render(){if(!$('home')||$('home').classList.contains('hidden'))return;let q=$('search').value.toLowerCase();let cf=currentFilter('cardFilters'),df=currentFilter('docFilters');
+let cards=records.filter(x=>x.kind!=='document'&&x.kind!=='file'),docs=records.filter(x=>x.kind==='document'||x.kind==='file');
+cards=cards.filter(x=>(cf==='All'||x.category===cf)&&[x.name,x.category,x.reference].join(' ').toLowerCase().includes(q));
+docs=docs.filter(x=>(df==='All'||x.category===df)&&[x.name,x.category,x.reference].join(' ').toLowerCase().includes(q));
+$('cardList').innerHTML=cards.length?cards.map(x=>cardHTML(x)).join(''):'<div class="panel"><h2>Your cards will appear here</h2><p class="muted">Tap + to add a payment, ID, metro, membership or visiting card.</p></div>';
+$('docList').innerHTML=docs.length?docs.map(x=>`<div class="fileitem"><div class="fileicon">${x.mime?.includes('pdf')?'PDF':'DOC'}</div><div style="flex:1"><b>${esc(x.name)}</b><div class="muted">${esc(x.category)} · ${esc(x.filename||'Saved document')}</div></div><button class="secondary" data-open="${x.id}">Open</button><button class="secondary" data-export="${x.id}">↓</button></div>`).join(''):'<div class="panel"><h2>Your documents will appear here</h2><p class="muted">Add 10th / 12th marksheets, certificates, offer letters, Aadhaar, PAN, voter ID, ration card, RC, insurance and more.</p></div>';
+$('categoryList').innerHTML=allcats.map(c=>`<div class="fileitem"><div class="fileicon">▤</div><div style="flex:1"><b>${esc(c)}</b><div class="muted">${records.filter(x=>x.category===c).length} items</div></div><button class="secondary" data-cat="${esc(c)}">View</button></div>`).join('');
+document.querySelectorAll('[data-flip]').forEach(el=>el.onclick=()=>el.classList.toggle('flipped'));
+document.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>exportFile(b.dataset.export));
+document.querySelectorAll('[data-image-export]').forEach(b=>b.onclick=()=>exportCardImage(b.dataset.imageExport,b.dataset.format));
+document.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>exportCardPDF(b.dataset.pdf));
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openFile(b.dataset.open));
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{let c=b.dataset.cat;setPage(c.includes('document')||c.includes('Job')||c.includes('Educational')||c.includes('Vehicle')?'docs':'cards');let id=page==='docs'?'docFilters':'cardFilters';$(id).querySelectorAll('button').forEach(x=>{x.classList.toggle('active',x.dataset.filter===c) });render()});
+}
+function cardHTML(x){let front=x.front?`<img src="${x.front}" style="width:100%;height:100%;object-fit:cover;border-radius:12px">`:'';return `<div class="card3d" data-flip><div class="inner"><div class="face front"><div class="cardtop"><span>SAHIL’S WALLET</span><span>${esc(x.category)}</span></div>${front||''}<div class="cardtitle">${esc(x.name)}</div><div class="cardref">${esc(x.reference||'PERSONAL COLLECTION')}</div><div class="cardfoot"><span>PRIVATE · PERSONAL</span><span>TAP TO FLIP ↻</span></div></div><div class="face back"><div class="cardtop"><span>SAHIL’S WALLET</span><span>BACK SIDE</span></div>${x.back?`<img src="${x.back}" style="width:100%;height:100px;object-fit:cover;margin-top:12px;border-radius:10px">`:'<div class="cardtitle">Your card details</div><div class="cardref">Keep sensitive numbers out of this prototype.</div>'}<div class="cardfoot"><span>${esc(x.name)}</span><span>↻ FRONT</span></div></div></div></div><div class="row"><span class="muted">${esc(x.category)}</span><button class="secondary" data-export="${x.id}">Original</button><button class="secondary" data-image-export="${x.id}" data-format="png">PNG</button><button class="secondary" data-image-export="${x.id}" data-format="jpeg">JPEG</button><button class="secondary" data-pdf="${x.id}">PDF</button><button class="secondary" data-delete="${x.id}">Delete</button></div>`}
+function fillCats(){let k=$('kind').value,opts=cats[k]||allcats;$('category').innerHTML=opts.map(x=>`<option>${esc(x)}</option>`).join('')}
+$('kind').onchange=fillCats;fillCats();
+$('plus').onclick=()=>{$('modal').classList.remove('hidden');$('name').value='';$('reference').value='';$('file').value='';$('preview').classList.add('hidden');$('saveStatus').textContent='';$('ocrStatus').textContent='';fillCats()};
+$('closeModal').onclick=()=>$('modal').classList.add('hidden');
+$('file').onchange=async()=>{let f=$('file').files[0];if(!f)return;$('ocrStatus').textContent='File selected: '+f.name;if(f.type.startsWith('image/')){let url=URL.createObjectURL(f);$('preview').src=url;$('preview').classList.remove('hidden');$('ocrStatus').textContent='Image ready. Optional text recognition is not available in this offline-safe build; enter a title and review it.'}else $('ocrStatus').textContent='Document ready. Original file will be encrypted and stored locally.'};
+async function fileBytes(f){if(f.size>25*1024*1024)throw Error('Please choose a file under 25 MB.');return new Uint8Array(await f.arrayBuffer())}
+
+let ocrWorker=null;
+async function ensureOCR(){
+ if(!navigator.onLine && !window.Tesseract) throw Error('OCR engine is not cached yet. Connect once to the internet, open the wallet, and run OCR setup.');
+ if(!window.Tesseract) throw Error('OCR engine did not load. Refresh while online.');
+ if(!ocrWorker){
+  $('ocrStatus').textContent='Preparing OCR engine and English language data…';
+  ocrWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status)$('ocrStatus').textContent='OCR setup: '+m.status+(m.progress?' '+Math.round(m.progress*100)+'%':'')}});
+ }
+ return ocrWorker;
+}
+$('runOCR').onclick=async()=>{
+ const f=$('file').files[0]; if(!f){$('ocrStatus').textContent='Choose a photo or PDF first.';return}
+ $('runOCR').disabled=true;
+ try{
+  const worker=await ensureOCR();let text='';
+  if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){
+   if(!window.pdfjsLib)throw Error('PDF reader did not load. Open once while online.');
+   pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+   const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+   let pages=[];
+   for(let i=1;i<=Math.min(pdf.numPages,8);i++){
+    const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1.7}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+    canvas.width=vp.width;canvas.height=vp.height;await pg.render({canvasContext:ctx,viewport:vp}).promise;
+    const result=await worker.recognize(canvas);pages.push(result.data.text||'');
+    $('ocrStatus').textContent=`Reading PDF page ${i} of ${Math.min(pdf.numPages,8)}…`;
+   }
+   text=pages.join('\\n');
+  }else if(f.type.startsWith('image/')){
+   const result=await worker.recognize(f);text=result.data.text||'';
+  }else throw Error('OCR currently supports photos and PDFs. Other files can still be stored.');
+  const cleaned=text.trim();
+  if(!cleaned)throw Error('No readable text found. Try a clearer, well-lit image.');
+  $('ocrExtract').classList.remove('hidden');
+  $('ocrExtract').innerHTML='<b>Extracted text — check it carefully</b><pre style="white-space:pre-wrap;max-height:190px;overflow:auto;font:12px/1.5 inherit"></pre>';
+  $('ocrExtract').querySelector('pre').textContent=cleaned.slice(0,9000);
+  if(!$('name').value.trim())$('name').value=suggestTitle(cleaned,f.name);
+  $('ocrStatus').textContent='Text extracted on this device. Confirm details before saving.';
+ }catch(e){$('ocrStatus').textContent='OCR unavailable: '+e.message}
+ finally{$('runOCR').disabled=false}
+};
+function suggestTitle(t,filename){let s=t.split(/\n/).map(x=>x.trim()).filter(x=>x.length>3&&x.length<70);return s.slice(0,2).join(' ').slice(0,65)||filename.replace(/\\.[^.]+$/,'')}
+
+$('saveItem').onclick=async()=>{try{let f=$('file').files[0],name=$('name').value.trim();if(!name&&f)name=f.name.replace(/\.[^.]+$/,'');if(!name)throw Error('Enter a title or choose a file.');let item={id:crypto.randomUUID(),kind:$('kind').value==='document'?'document':$('kind').value==='visiting'?'visiting':'card',category:$('category').value,name,reference:$('reference').value,filename:f?.name||'',mime:f?.type||'',data:f?b64(await fileBytes(f)):null,front:null,back:null};if(f&&f.type.startsWith('image/')){let url=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});item.front=url}records.unshift(item);await saveAll();$('modal').classList.add('hidden');render()}catch(e){$('saveStatus').textContent='Could not save: '+e.message}};
+async function exportFile(id){let x=records.find(r=>r.id===id);if(!x)return;if(!x.data){alert('No original file was attached to this card.');return}let blob=new Blob([un64(x.data)],{type:x.mime||'application/octet-stream'});downloadBlob(blob,x.filename||x.name)}
+
+async function exportCardImage(id,format){let x=records.find(r=>r.id===id);if(!x?.front){alert('No card image is available to export.');return}let img=new Image();img.onload=()=>{let c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);c.toBlob(blob=>downloadBlob(blob,(x.name||'wallet-card')+'.'+(format==='jpeg'?'jpg':'png')),format==='jpeg'?'image/jpeg':'image/png',0.92)};img.onerror=()=>alert('Could not prepare image export.');img.src=x.front}
+function exportCardPDF(id){let x=records.find(r=>r.id===id);if(!x)return;let w=window.open('','_blank');if(!w){alert('Allow pop-ups to create a printable PDF.');return}let pic=x.front?`<img src="${x.front}" style="max-width:100%;max-height:65vh">`:'';w.document.write(`<!doctype html><html><head><title>${esc(x.name)}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Arial;padding:24px;color:#222}img{display:block;margin:20px auto}@media print{button{display:none}}
+/* V6 motion-led iPhone redesign */
+:root{--purple:#6d35d9;--orange:#f16a2b;--bg:#f7f5fb;--panel:#fff;--ink:#17131f;--muted:#898493;--line:#ece8f2;--shadow:0 14px 38px #35205b12}
+body{background:radial-gradient(ellipse at 90% -10%,#f0e4ff 0,transparent 34%),radial-gradient(ellipse at -15% 28%,#ffeadf 0,transparent 27%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+header{padding:calc(env(safe-area-inset-top) + 14px) 20px 14px;background:#f7f5fbcc;border-bottom:1px solid #ffffffaa}
+.brand{font-size:13px;letter-spacing:2.8px}.sub{letter-spacing:1.7px}
+main{padding-top:22px}
+h1{font-size:39px;line-height:1.03;letter-spacing:-1.8px;margin:18px 0}
+h2{letter-spacing:-.5px}
+.panel,.cardrow,.fileitem{box-shadow:0 10px 34px #39245b0c,0 1px 0 #fff inset;border:1px solid #ffffffd9;transition:transform .25s,box-shadow .25s}
+.panel{border-radius:27px;padding:20px}
+.panel:active,.cardrow:active,.fileitem:active{transform:scale(.985)}
+.primary{background:linear-gradient(115deg,var(--purple),#9a62ef);border-radius:17px;box-shadow:0 8px 18px #7138e833;transition:transform .2s,filter .2s}
+.primary:active{transform:scale(.97);filter:brightness(.95)}
+.orange{background:linear-gradient(115deg,#ef5f18,#ff9a52)}
+.secondary,.iconbtn{border-radius:17px;transition:transform .2s}
+.secondary:active,.iconbtn:active{transform:scale(.95)}
+.search{background:#eeebf3;border:1px solid #fff;padding:17px 19px}
+.tabs{bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:30px;background:#ffffffdf;backdrop-filter:blur(22px);box-shadow:0 12px 36px #2b1c481a}
+.tab{padding:12px 4px;border-radius:24px;transition:background .25s,color .25s,transform .25s}
+.tab.active{background:linear-gradient(135deg,#eee6ff,#f9efff);transform:translateY(-2px)}
+.chip{padding:10px 15px;transition:all .2s}.chip.active{background:linear-gradient(120deg,#eee5ff,#fff0e8);border-color:#e1d4f6}
+.card3d{height:205px;perspective:1200px;animation:rise .55s both}
+.face{border-radius:25px;padding:22px;box-shadow:0 20px 36px #2d1b4a2b}
+.front{background:linear-gradient(130deg,#5c2abf 0%,#8c54e9 56%,#f16a2b 150%)}
+.back{background:linear-gradient(130deg,#191522,#443653)}
+.cardtitle{font-size:25px;letter-spacing:-.6px}
+.card3d:active .inner{filter:brightness(1.04)}
+.fileicon{background:linear-gradient(145deg,#f0e8ff,#fff0e7);color:var(--purple)}
+.notice{border-radius:17px}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softpulse{0%,100%{box-shadow:0 0 0 0 #7138e822}50%{box-shadow:0 0 0 9px #7138e800}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+#home:not(.hidden){animation:rise .4s ease-out}
+#modal>div{animation:rise .25s ease-out}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><h1>${esc(x.name)}</h1><p>${esc(x.category)}</p>${pic}<p>${esc(x.reference||'')}</p><button onclick="window.print()">Print / Save as PDF</button></body></html>`);w.document.close()}
+\nfunction downloadBlob(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+async function openFile(id){let x=records.find(r=>r.id===id);if(!x?.data)return;let blob=new Blob([un64(x.data)],{type:x.mime||'application/octet-stream'});let u=URL.createObjectURL(blob);let w=window.open(u,'_blank');if(!w){downloadBlob(blob,x.filename||x.name)}}
+document.addEventListener('click',async e=>{let b=e.target.closest('[data-delete]');if(b&&confirm('Delete this item?')){records=records.filter(x=>x.id!==b.dataset.delete);await saveAll();render()}});
+$('search').oninput=render;
+$('create').onclick=async()=>{try{let p=$('newpass').value;if(p.length<12)throw Error('Use at least 12 characters.');if(p!==$('confirm').value)throw Error('Passwords do not match.');let salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);await put('salt',b64(salt));records=[];await saveAll();enter()}catch(e){alert(e.message)}};
+$('unlockBtn').onclick=async()=>{try{key=await derive($('pass').value,un64(await get('salt')));await loadAll();enter()}catch(e){key=null;$('unlockError').textContent='Incorrect password or vault data unavailable.'}};
+function enter(){$('setup').classList.add('hidden');$('unlock').classList.add('hidden');$('home').classList.remove('hidden');$('tabs').classList.remove('hidden');makeChips('cardFilters',['Payment options','Identity documents','Metro & travel cards','Insurance cards','Membership cards'],'All');makeChips('docFilters',allcats,'All');setPage('cards');}
+$('lock').onclick=()=>{key=null;records=[];$('home').classList.add('hidden');$('tabs').classList.add('hidden');$('unlock').classList.remove('hidden');$('pass').value=''};
+document.querySelectorAll('[data-accent]').forEach(b=>b.onclick=()=>{let a=b.dataset.accent;document.documentElement.style.setProperty('--purple',a==='orange'?'#ef5f18':'#7138e8');document.documentElement.style.setProperty('--orange',a==='purple'?'#ef5f18':'#ef5f18')});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+window.addEventListener('online',()=>{$('net').textContent='ONLINE'});window.addEventListener('offline',()=>{$('net').textContent='OFFLINE'});
+(async()=>{if(!crypto.subtle){$('setup').innerHTML='<h2>Secure HTTPS connection required.</h2>';return}let s=await get('salt');if(s){$('setup').classList.add('hidden');$('unlock').classList.remove('hidden')}})();
 </script></body></html>
