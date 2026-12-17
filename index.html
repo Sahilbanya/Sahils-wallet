@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sahil's Wallet">
+<link rel="manifest" href="manifest.json">
+<title>Sahil's Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#151515;--panel2:#202020;--line:#383838;--fg:#f5f5f5;--muted:#aaa;--silver:#c8c8c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252525 0,#080808 48%);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;min-height:100vh}
+header{padding:calc(env(safe-area-inset-top) + 20px) 22px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.brand{font-size:12px;letter-spacing:3px;color:#ddd;font-weight:700}.sub{font-size:10px;letter-spacing:2px;color:#888;margin-top:6px}
+main{max-width:620px;margin:auto;padding:24px 18px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:32px;letter-spacing:-1.3px;margin:8px 0}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.panel{background:linear-gradient(145deg,#1b1b1b,#101010);border:1px solid var(--line);border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 14px 40px #0008}
+input,select,textarea{width:100%;background:#090909;border:1px solid #414141;color:#fff;border-radius:12px;padding:14px;font:inherit;margin:7px 0 13px}
+label{font-size:12px;color:#c4c4c4;letter-spacing:.5px}
+button{border:1px solid #777;background:#eee;color:#080808;border-radius:14px;padding:14px 17px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#181818;color:#eee;border-color:#555}button.danger{background:#261616;color:#ffbaba;border-color:#633}
+button:disabled{opacity:.35}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.pill{border:1px solid #555;border-radius:99px;padding:6px 10px;font-size:11px;color:#ddd}
+.card{background:linear-gradient(135deg,#292929,#080808 75%);border:1px solid #777;border-radius:20px;padding:18px;min-height:150px;margin:12px 0;box-shadow:0 12px 25px #0008;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-65px}
+.cardname{font-size:19px;font-weight:650;margin-top:20px}.cardmeta{font-size:11px;color:#bbb;letter-spacing:1.5px;margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}
+.item{border:1px solid #444;background:#171717;border-radius:16px;padding:14px;min-height:92px}
+.item strong{display:block;margin:7px 0;font-size:14px}.item small{color:#aaa}
+#status{font-size:12px;color:#bbb}.notice{padding:12px;border:1px solid #555;border-radius:12px;background:#111;font-size:12px;line-height:1.5;margin:12px 0}
+img.preview{max-width:100%;max-height:170px;border-radius:10px;display:block;margin:8px 0}
+footer{text-align:center;color:#777;font-size:10px;letter-spacing:1px;padding:20px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">SAHIL’S WALLET</div><div class="sub">PRIVATE · PERSONAL · SECURE</div></div><span class="pill" id="net">CHECKING…</span></header>
+<main>
+<section id="setup" class="panel">
+<div class="sub">WELCOME TO YOUR PRIVATE WALLET</div><h1>Your world.<br>In your pocket.</h1>
+<p class="muted">Create a private vault. Your cards and photos are encrypted on this iPhone and are not uploaded to a server by this app.</p>
+<label>Create a strong wallet password</label><input id="newpass" type="password" autocomplete="new-password" placeholder="At least 10 characters">
+<label>Confirm password</label><input id="confirm" type="password" autocomplete="new-password" placeholder="Re-enter password">
+<button id="create" style="width:100%">CREATE PRIVATE WALLET</button>
+<div class="notice">Keep this password safe. If you forget it, your encrypted wallet cannot be recovered. This prototype does not provide Face ID authentication.</div>
+</section>
+<section id="unlock" class="panel hidden">
+<div class="sub">WELCOME BACK</div><h1>Unlock your wallet.</h1><label>Wallet password</label><input id="pass" type="password" autocomplete="current-password">
+<button id="unlockBtn" style="width:100%">UNLOCK</button><p class="muted" id="unlockError"></p>
+</section>
+<section id="app" class="hidden">
+<div class="row"><div><div class="sub">YOUR PRIVATE COLLECTION</div><h1>My Cards</h1></div><span class="pill" id="mode">VIEW ONLY</span></div>
+<p class="muted" id="modeText">Saved items are available offline. Adding and editing require an internet connection.</p>
+<div class="row"><button id="addBtn">＋ ADD A CARD</button><button class="secondary" id="lockBtn">LOCK WALLET</button></div>
+<div id="addPanel" class="panel hidden">
+<h2 style="margin-top:0">Add to wallet</h2>
+<label>Card / document type</label><select id="type"><option>Aadhaar Card</option><option>PAN Card</option><option>Driving Licence</option><option>Voter ID</option><option>Credit / Debit Card</option><option>Insurance</option><option>Membership</option><option>Other</option></select>
+<label>Name / title</label><input id="title" placeholder="e.g. Driving Licence">
+<label>Reference / last 4 digits (optional)</label><input id="ref" placeholder="Avoid entering PIN, CVV or OTP">
+<label>Notes (optional)</label><textarea id="notes" rows="2" placeholder="Non-sensitive reminder"></textarea>
+<label>Front image</label><input id="front" type="file" accept="image/*" capture="environment">
+<label>Back image</label><input id="back" type="file" accept="image/*">
+<div class="notice">Only save documents you are comfortable keeping on this device. Never save CVV, PIN, OTP, passwords or payment credentials.</div>
+<div class="row"><button id="save">SAVE ENCRYPTED</button><button class="secondary" id="cancel">CANCEL</button></div>
+</div>
+<div id="cards"></div>
+<div class="notice">Privacy: this app stores encrypted records in this browser on this device. It has no account, sync, server upload or cloud backup. Clearing Safari website data can erase the wallet.</div>
+</section>
+</main>
+<footer>SAHIL’S WALLET · LUXURY MONOCHROME EDITION</footer>
+<script>
+const DB='sahils-wallet-local-v1', STORE='vault';let key=null,items=[];
+const $=id=>document.getElementById(id);
+function online(){return navigator.onLine}
+function status(){ $('net').textContent=online()?'ONLINE':'OFFLINE';$('mode').textContent=online()?'ADD + ACCESS':'VIEW ONLY';$('modeText').textContent=online()?'You can add new items while connected. Saved items remain on this iPhone.':'Offline mode: saved items can be viewed, but adding is disabled.';$('addBtn').disabled=!online();if(!online())$('addPanel').classList.add('hidden')}
+window.addEventListener('online',status);window.addEventListener('offline',status);
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function get(k){let d=await openDB();return new Promise((res,rej)=>{let t=d.transaction(STORE),r=t.objectStore(STORE).get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function put(k,v){let d=await openDB();return new Promise((res,rej)=>{let t=d.transaction(STORE,'readwrite');t.objectStore(STORE).put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function derive(password,salt){let enc=new TextEncoder(),material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function encrypt(obj){let iv=crypto.getRandomValues(new Uint8Array(12)),data=new TextEncoder().encode(JSON.stringify(obj)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);return {iv:b64(iv),ct:b64(ct)}}
+async function decrypt(v){let p=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},key,unb64(v.ct));return JSON.parse(new TextDecoder().decode(p))}
+async function fileData(f){if(!f)return null;if(f.size>8*1024*1024)throw Error('Please choose an image smaller than 8 MB.');return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+async function load(){let blob=await get('vault');items=blob?await decrypt(blob):[];render()}
+function render(){let root=$('cards');root.innerHTML='';if(!items.length){root.innerHTML='<div class="panel"><div class="sub">YOUR WALLET IS READY</div><h2>No cards yet</h2><p class="muted">When online, tap Add a Card to save your first item.</p></div>';return}
+items.forEach((it,i)=>{let el=document.createElement('div');el.className='card';el.innerHTML=`<div class="sub">${esc(it.type)}</div><div class="cardname">${esc(it.title)}</div><div class="cardmeta">${esc(it.ref||'PRIVATE DOCUMENT')}</div><div class="row" style="margin-top:18px"><button class="secondary" data-view="${i}">VIEW DETAILS</button><button class="secondary" data-flip="${i}">FLIP / BACK</button></div>`;root.appendChild(el)});
+root.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>detail(+b.dataset.view,false));root.querySelectorAll('[data-flip]').forEach(b=>b.onclick=()=>detail(+b.dataset.flip,true))}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function detail(i,back){let it=items[i],img=back?it.back:it.front;let box=document.createElement('div');box.className='panel';box.innerHTML=`<h2>${esc(it.title)}</h2><p class="muted">${esc(it.type)} · ${back?'BACK':'FRONT'}</p>${img?'<img class="preview" src="'+img+'">':'<p class="muted">No '+(back?'back':'front')+' image saved.</p>'}<p class="muted">${esc(it.notes||'')}</p><div class="row"><button class="secondary" id="switchSide">SHOW ${back?'FRONT':'BACK'}</button>${online()?'<button class="danger" id="deleteItem">DELETE</button>':''}</div><button class="secondary" id="closeDetail" style="width:100%;margin-top:10px">CLOSE</button>`;$('cards').prepend(box);$('closeDetail').onclick=()=>box.remove();$('switchSide').onclick=()=>{box.remove();detail(i,!back)};let del=$('deleteItem');if(del)del.onclick=async()=>{if(confirm('Delete this item permanently from this wallet?')){items.splice(i,1);await put('vault',await encrypt(items));render()}}}
+$('create').onclick=async()=>{let p=$('newpass').value;if(p.length<10)return alert('Use at least 10 characters.');if(p!==$('confirm').value)return alert('Passwords do not match.');let salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(p,salt);await put('salt',b64(salt));await put('vault',await encrypt([]));$('setup').classList.add('hidden');$('app').classList.remove('hidden');items=[];render();status()};
+$('unlockBtn').onclick=async()=>{try{let s=await get('salt');if(!s)throw Error('No wallet found.');key=await derive($('pass').value,unb64(s));await load();$('unlock').classList.add('hidden');$('app').classList.remove('hidden');$('unlockError').textContent='';status()}catch(e){key=null;$('unlockError').textContent='Could not unlock. Check your password.'}};
+$('addBtn').onclick=()=>{$('addPanel').classList.toggle('hidden')};$('cancel').onclick=()=>$('addPanel').classList.add('hidden');
+$('save').onclick=async()=>{try{if(!online())return alert('Adding is available only while online.');let title=$('title').value.trim();if(!title)return alert('Enter a title.');let item={type:$('type').value,title,ref:$('ref').value.trim(),notes:$('notes').value.trim(),front:await fileData($('front').files[0]),back:await fileData($('back').files[0])};items.unshift(item);await put('vault',await encrypt(items));['title','ref','notes','front','back'].forEach(id=>$(id).value='');$('addPanel').classList.add('hidden');render()}catch(e){alert(e.message||'Could not save this item.')}};
+$('lockBtn').onclick=()=>{key=null;items=[];$('app').classList.add('hidden');$('unlock').classList.remove('hidden');$('pass').value=''};
+(async()=>{if(!window.isSecureContext||!crypto.subtle){$('setup').innerHTML='<h2>Secure connection required</h2><p class="muted">Open this wallet from an HTTPS website. Encryption is unavailable in this context.</p>';return}let salt=await get('salt');if(salt){$('setup').classList.add('hidden');$('unlock').classList.remove('hidden')}status();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+</script>
+</body></html>
