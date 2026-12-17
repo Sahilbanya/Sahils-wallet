@@ -82,12 +82,17 @@ async function put(k,v){let d=await openDB();return new Promise((res,rej)=>{let 
 async function derive(password,salt){let enc=new TextEncoder(),material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 function b64(buffer){
   const bytes = new Uint8Array(buffer);
-  let binary = '';
-  const chunkSize = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  const chunkSize = 4096;
+  let parts = [];
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    let chunk = '';
+    const end = Math.min(offset + chunkSize, bytes.length);
+    for (let i = offset; i < end; i++) {
+      chunk += String.fromCharCode(bytes[i]);
+    }
+    parts.push(chunk);
   }
-  return btoa(binary);
+  return btoa(parts.join(''));
 }
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function encrypt(obj){let iv=crypto.getRandomValues(new Uint8Array(12)),data=new TextEncoder().encode(JSON.stringify(obj)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);return {iv:b64(iv),ct:b64(ct)}}
